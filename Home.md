@@ -1,5 +1,5 @@
 # Introduce
-Banqi (Chinese: 半棋; pinyin: bànqí) or Half Chess, also known as Dark Chess (暗棋) or Blind Chess (盲棋), is a two-player Chinese board game played on a 4×8 grid, or half of the xiangqi (Chinese chess) board. Most games last between ten and twenty minutes, but advanced games can last for an hour or more. Banqi is a social game, usually played for fun rather than serious competition.
+Darkchess (暗棋) or Banqi (Chinese: 半棋 pinyin: bànqí), or Blind Chess (盲棋), Half Chess is a two-player Chinese board game played on a 4×8 grid, or half of the xiangqi (Chinese chess) board. Most games last between ten and twenty minutes, but advanced games can last for an hour or more. Banqi is a social game, usually played for fun rather than serious competition.
 > more detail rule be [here](https://en.wikipedia.org/wiki/Banqi)
 
 # Note
