@@ -1,0 +1,103 @@
+# Brain
+Return valid and determination move by given algorithm in list below:
+
+- **ramdom**
+- **min-max**
+- **alpha-beta**
+
+## Format
+
+**URL** : `/brain`
+
+**Method** : `POST`
+
+**Data constraints**
+
+```json
+{
+    "algorithm": "[name of algorithm in list above]", // string
+    "board": "[darkchess board state]", // char[32]
+    "eaten": "[in game state that darkchess got eaten]" // string, optional
+}
+```
+
+**Data example**
+
+```json
+{
+    "algorithm": "minmax",
+    "board": "00*P00M*M*0*0c0**K00gk*R**P0PG**",
+    "eaten": "ppprrmgPC"
+}
+```
+![example_board](https://github.com/ryanlinjui/darkchess-robot/blob/main/assets/images/api_example_board.png)
+> Data example board
+
+## Success Response
+
+**Code** : `200 OK`
+
+**Content example**
+
+```json
+{
+    "black" : [13,29],
+    "red" : [17,18]
+}
+```
+
+## Error Response
+
+**Code** : `400 BAD REQUEST`
+
+**Content** :
+
+```json
+{
+    "error" : "board state issue occur"
+}
+```
+
+---
+
+# Eye
+Return recognize board state by given image
+
+## Format
+
+**URL** : `/eye`
+
+**Method** : `POST`
+
+**Data constraints**
+
+```
+image frame file
+```
+<img src="https://github.com/ryanlinjui/darkchess-robot/blob/main/assets/images/api_example_frame.png" width="50%" height="50%">
+
+> Data example camera image frame
+
+## Success Response
+
+**Code** : `200 OK`
+
+**Content example**
+
+```json
+{
+    "board" : "0000m00000**0000*p000k0000000000"
+}
+```
+
+## Error Response
+
+**Code** : `400 BAD REQUEST`
+
+**Content** :
+
+```json
+{
+    "error" : "image file error"
+}
+```
