@@ -41,8 +41,8 @@ Return valid and determination move by given algorithm in list below:
 
 ```json
 {
-    "black" : [13,29], // c(包) eat G(仕)
-    "red" : [17,18] // K(帥) move to right
+    "black": [13,29], // c(包) eat G(仕)
+    "red": [17,18] // K(帥) move to right
 }
 ```
 
@@ -54,7 +54,7 @@ Return valid and determination move by given algorithm in list below:
 
 ```json
 {
-    "error" : "board state issue occur"
+    "error": "board state issue occur"
 }
 ```
 
@@ -86,7 +86,7 @@ image frame file
 
 ```json
 {
-    "board" : "0000m00000**0000*p000k0000000000"
+    "board": "0000m00000**0000*p000k0000000000"
 }
 ```
 
@@ -98,6 +98,6 @@ image frame file
 
 ```json
 {
-    "error" : "image file error"
+    "error": "image file error"
 }
 ```
