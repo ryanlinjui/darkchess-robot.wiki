@@ -41,7 +41,7 @@ Return valid and determination move by given algorithm in list below:
 
 ```json
 {
-    "black" : [13,29], // c(包) eat G(仕) 
+    "black" : [13,29], // c(包) eat G(仕)
     "red" : [17,18] // K(帥) move to right
 }
 ```
