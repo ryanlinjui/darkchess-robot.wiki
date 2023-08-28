@@ -25,7 +25,7 @@ Return valid and determination move by given algorithm in list below:
 
 ```json
 {
-    "algorithm": "minmax",
+    "algorithm": "min-max",
     "board": "00*P00M*M*0*0c0**K00gk*R**P0PG**",
     "eaten": "ppprrmgPC"
 }
