@@ -1,7 +1,7 @@
 # Brain
 Return valid and determination move by given algorithm in list below:
 
-- **ramdom**
+- **random**
 - **min-max**
 - **alpha-beta**
 
