@@ -30,7 +30,7 @@ Return valid and determination move by given algorithm in list below:
     "eaten": "ppprrmgPC"
 }
 ```
-![example_board](https://github.com/ryanlinjui/darkchess-robot/blob/main/assets/images/api_example_board.png)
+![example_board](https://github.com/ryanlinjui/darkchess-robot/blob/main/assets/images/api-example-board.png)
 > Data example board
 
 ## Success Response
