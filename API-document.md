@@ -74,7 +74,7 @@ Return recognize board state by given image
 ```
 image frame file
 ```
-<img src="https://github.com/ryanlinjui/darkchess-robot/blob/main/assets/images/api_example_frame.png" width="50%" height="50%">
+<img src="https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg" width="50%" height="50%">
 
 > Data example camera image frame
 
