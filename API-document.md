@@ -65,17 +65,7 @@ Return recognize board state by given image
 
 ## Format
 
-**URL** : `/eye?url=[string]`
-
-**Method** : `GET`
-
-**URL Parameters** : 
-- `url=[integer]` where `url` is URL of image
-
-**URL example**
-```
-/eye?url=https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg
-```
+**URL** : `/eye`
 
 **Method** : `POST`
 
@@ -90,6 +80,26 @@ image frame file
 <img src="https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg" width="50%" height="50%">
 
 > Data example camera image frame
+
+**URL** : `/eye/url`
+
+**Method** : `POST`
+
+**Data constraints**
+
+```
+{
+    "url": "[URL of image]"
+}
+```
+
+**Data example**
+
+```
+{
+    "url": "https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg"
+}
+```
 
 ## Success Response
 
