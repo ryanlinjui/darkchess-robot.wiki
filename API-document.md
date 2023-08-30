@@ -54,7 +54,7 @@ Return valid and determination move by given algorithm in list below:
 
 ```json
 {
-    "error": "board state issue occur"
+    "error": "brain data issue occur"
 }
 ```
 
@@ -67,6 +67,22 @@ Return recognize board state by given image
 
 **URL** : `/eye`
 
+**Method** : `GET`
+
+**Data constraints**
+```
+{
+    "url": "[URL of image]"
+}
+```
+
+**Data example**
+```
+{
+    "url": "https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg"
+}
+```
+
 **Method** : `POST`
 
 **Data constraints**
@@ -74,6 +90,9 @@ Return recognize board state by given image
 ```
 image frame file
 ```
+
+**Data example**
+
 <img src="https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg" width="50%" height="50%">
 
 > Data example camera image frame
@@ -98,6 +117,6 @@ image frame file
 
 ```json
 {
-    "error": "image file error"
+    "error": "eye data error"
 }
 ```
