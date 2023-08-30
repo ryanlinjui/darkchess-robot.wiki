@@ -81,13 +81,39 @@ image frame file
 
 > Data example camera image frame
 
+## Success Response
+
+**Code** : `200 OK`
+
+**Content example**
+
+```json
+{
+    "board": "0000m00000**0000*p000k0000000000"
+}
+```
+
+## Error Response
+
+**Code** : `400 BAD REQUEST`
+
+**Content** :
+
+```json
+{
+    "error": "image data error"
+}
+```
+
+## Format
+
 **URL** : `/eye/url`
 
 **Method** : `POST`
 
 **Data constraints**
 
-```
+```json
 {
     "url": "[URL of image]"
 }
@@ -95,7 +121,7 @@ image frame file
 
 **Data example**
 
-```
+```json
 {
     "url": "https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg"
 }
@@ -121,6 +147,6 @@ image frame file
 
 ```json
 {
-    "error": "eye data error"
+    "error": "url of image error"
 }
 ```
