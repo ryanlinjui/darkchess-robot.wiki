@@ -1,152 +1,109 @@
-# Brain
-Return valid and determination move by given algorithm in list below:
+# Abstract
+This document details the Darkchess Robot API, which offers two primary endpoints:
+- **`brain`**: an AI endpoint that provides strategic actions for gameplay.
+- **`eye`**: an image recognition endpoint that detects and identifies the board state.
 
-- **random**
-- **min-max**
-- **alpha-beta**
+# Table of Contents
+- [Brain Endpoint](#brain-endpoint)
+    - [Request Format](#request-format)
+    - [Success Response](#success-response)
+    - [Error Response](#error-response)
+- [Eye Endpoint](#eye-endpoint)
+    - [Request Format](#request-format-1)
+    - [Success Response](#success-response-1)
+    - [Error Response](#error-response-1)
 
-## Format
+# Brain Endpoint
+Returns the best Darkchess action recommendations for the current board state based on the specified algorithm.
 
-**URL** : `/brain`
+## Request Format
+**URL**: `/brain/<algo>?board=<board>&eaten=<eaten>`  
+**Method**: `GET`  
 
-**Method** : `POST`
+| Parameter | Type   | Description                                                             |
+|-----------|--------|-------------------------------------------------------------------------|
+| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) |
+| `board`   | String | Represents the current board state as a 32-character string. <br> **Requirement**: Length = 32 chars. |
+| `eaten`   | String | **(Optional)** Indicates the pieces that have been captured, represented as a string. <br> **Requirement**: Length < 32 chars. |
 
-**Data constraints**
+**Request Example**:
 
-```json
-{
-    "algorithm": "[name of algorithm in list above]", // string
-    "board": "[darkchess board state]", // char[32]
-    "eaten": "[in game state that darkchess got eaten]" // string, optional
-}
+```
+GET /brain/min-max?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
 ```
 
-**Data example**
+| 0        | 0        | *        | P        | 0        | 0        | M        | *        |
+|----------|----------|----------|----------|----------|----------|----------|----------|
+| M        | *        | 0        | *        | 0        | c        | 0        | *        |
+| *        | K        | 0        | 0        | g        | k        | *        | R        |
+| *        | *        | P        | 0        | P        | G        | *        | *        |
 
-```json
-{
-    "algorithm": "min-max",
-    "board": "00*P00M*M*0*0c0**K00gk*R**P0PG**",
-    "eaten": "ppprrmgPC"
-}
-```
-![example_board](https://github.com/ryanlinjui/darkchess-robot/blob/main/assets/images/api-example-board.png)
-> Data example board
+**eaten: p, p, p, r, r, m, g, P, C**
+
+<img width="500" alt="api-example-board" src="https://github.com/user-attachments/assets/5e0718ce-dd07-4be0-8c74-98cb472f1236">
+
+> example image
 
 ## Success Response
 
-**Code** : `200 OK`
+**Code**: `200 OK`
 
-**Content example**
-
+**Content Example**:
 ```json
 {
-    "black": [13,29], // c(包) eat G(仕)
-    "red": [17,18] // K(帥) move to right
+    "black": [13,29],
+    "red": [17,18]
 }
 ```
+
+> black: c(包) eats G(仕), red: K(帥) moves to the right
 
 ## Error Response
 
-**Code** : `400 BAD REQUEST`
-
-**Content** :
-
-```json
-{
-    "error": "brain data issue occur"
-}
-```
+**Code**: `400 BAD REQUEST`
 
 ---
 
-# Eye
-Return recognize board state by given image
+# Eye Endpoint
 
-## Format
+Returns the recognized Darkchess image from the provided live camera URL or image URL.
 
-**URL** : `/eye`
+## Request Format
 
-**Method** : `POST`
+**URL**: `/eye/<mode>?img=<img>`  
+**Method**: `GET`  
 
-**Data constraints**
+| Parameter | Type   | Description                                                                                          |
+|-----------|--------|------------------------------------------------------------------------------------------------------|
+| `mode`    | String | Specifies the recognition mode. <br> **Available Options**: <br> - `single-chess`: Recognition of a single piece image. <br> - `full-board`: Recognition of the Darkchess board. |
+| `img`     | String | The URL of the image or live camera.                                                 |
 
+**Request Example**:
 ```
-image frame file
+GET /eye/full-board?img=http://192.168.1.141:8081
 ```
 
-**Data example**
+<img width="500" alt="api-example-board" src="https://github.com/user-attachments/assets/3b7d40b1-37b1-4d66-819f-1f27d788e9ab">
 
-<img src="https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg" width="50%" height="50%">
-
-> Data example camera image frame
+> example image
 
 ## Success Response
 
-**Code** : `200 OK`
+**Code**: `200 OK`
 
-**Content example**
-
+**Content Example**:
 ```json
 {
     "board": "0000m00000**0000*p000k0000000000"
 }
 ```
 
-## Error Response
-
-**Code** : `400 BAD REQUEST`
-
-**Content** :
-
-```json
-{
-    "error": "image data error"
-}
-```
-
-## Format
-
-**URL** : `/eye/url`
-
-**Method** : `POST`
-
-**Data constraints**
-
-```json
-{
-    "url": "[URL of image]"
-}
-```
-
-**Data example**
-
-```json
-{
-    "url": "https://datasets-server.huggingface.co/cached-assets/ryanlinjui/darkchess-robot/--/default/train/40/image/image.jpg"
-}
-```
-
-## Success Response
-
-**Code** : `200 OK`
-
-**Content example**
-
-```json
-{
-    "board": "0000m00000**0000*p000k0000000000"
-}
-```
+| 0        | 0        | 0        | 0        | m        | 0        | 0        | 0        |
+|----------|----------|----------|----------|----------|----------|----------|----------|
+| 0        | 0        | *        | *        | 0        | 0        | 0        | 0        |
+| *        | p        | 0        | 0        | 0        | k        | 0        | 0        |
+| 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        |
 
 ## Error Response
 
-**Code** : `400 BAD REQUEST`
-
-**Content** :
-
-```json
-{
-    "error": "url of image error"
-}
-```
+**Code**: `400 BAD REQUEST`
