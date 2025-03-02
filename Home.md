@@ -110,7 +110,7 @@ Returns the recognized Darkchess image from the provided live camera URL or imag
 GET /eye/full-board?img=http://192.168.1.141:8081
 ```
 
-<img width="500" alt="api-example-board" src="https://github.com/user-attachments/assets/3b7d40b1-37b1-4d66-819f-1f27d788e9ab">
+<img width="500" alt="api-example-board" src="https://github.com/user-attachments/assets/97da0671-f725-47bc-a535-f3e3cf6dffca">
 
 > example image
 
@@ -120,7 +120,7 @@ GET /eye/full-board?img=http://192.168.1.141:8081
 
 **Content Example**:
 ```
-0000m00000**0000*p000k0000000000
+0*c*****c000G00k**pmN0***0*0P00*
 ```
 
 | 0        | 0        | 0        | 0        | m        | 0        | 0        | 0        |
