@@ -56,7 +56,7 @@ Returns the best Darkchess action recommendations for the current board state ba
 **Request Example**:
 
 ```
-GET /brain/min-max?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
+GET /brain/better-eval?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
 ```
 
 | 0        | 0        | *        | P        | 0        | 0        | M        | *        |
@@ -123,11 +123,11 @@ GET /eye/full-board?img=http://192.168.1.141:8081
 0*c*****c000G00k**pmN0***0*0P00*
 ```
 
-| 0        | 0        | 0        | 0        | m        | 0        | 0        | 0        |
+| 0        | *        | c        | *        | *        | *        | *        | *        |
 |----------|----------|----------|----------|----------|----------|----------|----------|
-| 0        | 0        | *        | *        | 0        | 0        | 0        | 0        |
-| *        | p        | 0        | 0        | 0        | k        | 0        | 0        |
-| 0        | 0        | 0        | 0        | 0        | 0        | 0        | 0        |
+| c        | 0        | 0        | 0        | G        | 0        | 0        | k        |
+|*         | *        | p        | m        | N        | 0        | *        | *        |
+| *        | 0        | *        | 0        | P        | 0        | 0        | *        |
 
 ## Error Response
 
