@@ -49,14 +49,14 @@ Returns the best Darkchess action recommendations for the current board state ba
 
 | Parameter | Type   | Description                                                             |
 |-----------|--------|-------------------------------------------------------------------------|
-| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) <br> - `/brain/better-eval` (Better Evaluation Function apply on `Min-Max`. note: Not working on `Alpha-Beta`) |
+| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) |
 | `board`   | String | Represents the current board state as a 32-character string. <br> **Requirement**: Length = 32 chars. |
 | `eaten`   | String | **(Optional)** Indicates the pieces that have been captured, represented as a string. <br> **Requirement**: Length < 32 chars. |
 
 **Request Example**:
 
 ```
-GET /brain/better-eval?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
+GET /brain/alpha-beta?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
 ```
 
 | 0        | 0        | *        | P        | 0        | 0        | M        | *        |
