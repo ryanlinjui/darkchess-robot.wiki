@@ -13,7 +13,7 @@
 # Introduction
 Darkchess (暗棋) or Banqi (Chinese: 半棋 pinyin: bànqí), or Blind Chess (盲棋), Half Chess is a two-player Chinese board game played on a 4×8 grid, or half of the xiangqi (Chinese chess) board. Most games last between ten and twenty minutes, but advanced games can last for an hour or more. Banqi is a social game, usually played for fun rather than serious competition.
 
-> details rules [here](https://en.wikipedia.org/wiki/Banqi)
+> Details rules [here](https://en.wikipedia.org/wiki/Banqi)
 
 ---
 
@@ -44,20 +44,20 @@ This document details the Darkchess Robot API, which offers two primary endpoint
 Returns the best Darkchess action recommendations for the current board state based on the specified algorithm.
 
 ## Request Format
-**URL**: `/brain/<algo>?board=<board>&eaten=<eaten>`  
+**URL**: `/brain/<algo>?board=<board>&eaten=<eaten>&depth=<depth>`  
 **Method**: `GET`  
 
 | Parameter | Type   | Description                                                             |
 |-----------|--------|-------------------------------------------------------------------------|
-| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) <br> - `/brain/ql` (tabular Q-learning) <br> - `/brain/ql-mcts` (Q-table + PUCT MCTS) <br> - `/brain/drl` (Deep Q-Network with TD bootstrap + league) <br> - `/brain/drl-mcts` (DQN + PUCT MCTS) |
-| `board`   | String | Represents the current board state as a 32-character string. <br> **Requirement**: Length = 32 chars. |
-| `eaten`   | String | **(Optional)** Indicates the pieces that have been captured, represented as a string. <br> **Requirement**: Length < 32 chars. |
-| `depth`   | Integer | **(Optional, `/brain/min-max` and `/brain/alpha-beta` only)** Search depth (number of plies). <br> **Default**: `4`. |
+| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) <br> - `/brain/ql` (Q-learning) <br> - `/brain/ql-mcts` (QL with MCTS) <br> - `/brain/drl` (Deep Reinforcement Learning) <br> - `/brain/drl-mcts` (DRL with MCTS) |
+| `board`   | String | Represents the current board state as a 32-character string. <br> **Requirement**: `Length = 32 chars`. |
+| `eaten`   | String | **(Optional)** Indicates the pieces that have been captured, represented as a string. <br> **Requirement**: `Length < 32 chars`. |
+| `depth`   | Integer | **(Optional)** <br> Search depth. (`Min-Max`, `Alpha-Beta` only) <br> **Default**: `4`. |
 
 **Request Example**:
 
 ```
-GET /brain/alpha-beta?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC&depth=4
+GET /brain/alpha-beta?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
 ```
 
 | 0        | 0        | *        | P        | 0        | 0        | M        | *        |
