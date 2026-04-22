@@ -49,15 +49,20 @@ Returns the best Darkchess action recommendations for the current board state ba
 
 | Parameter | Type   | Description                                                             |
 |-----------|--------|-------------------------------------------------------------------------|
-| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) |
-| `board`   | String | Represents the current board state as a 32-character string. <br> **Requirement**: Length = 32 chars. |
+| `algo`  | String | Specifies the algorithm to use for generating the next action. <br> **Available Endpoints**: <br> - `/brain/random` <br> - `/brain/min-max` ([Minimax Algorithm on Wikipedia](https://en.wikipedia.org/wiki/Minimax)) <br> - `/brain/alpha-beta` ([Alpha-Beta Pruning on Wikipedia](https://en.wikipedia.org/wiki/Alpha%E2%80%93beta_pruning)) <br> - `/brain/ql` (tabular Q-learning) <br> - `/brain/ql-mcts` (Q-table + PUCT MCTS) <br> - `/brain/drl` (Deep Q-Network with TD bootstrap + league) <br> - `/brain/drl-mcts` (DQN + PUCT MCTS) |
+| `board`   | String | Represents the current board state. <br> **Requirement**: Length = 32 chars (8×4 full mode) or 12 chars (3×4 small mode). The endpoint auto-detects mode from board length for the learning-based algorithms. |
 | `eaten`   | String | **(Optional)** Indicates the pieces that have been captured, represented as a string. <br> **Requirement**: Length < 32 chars. |
+| `depth`   | Integer | **(Optional, `/brain/min-max` and `/brain/alpha-beta` only)** Search depth (number of plies). <br> **Default**: `4`. Higher values give stronger play at the cost of latency (cost grows roughly `O(b^depth)` for min-max and `O(b^(depth/2))` for alpha-beta). |
 
 **Request Example**:
 
 ```
-GET /brain/alpha-beta?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
+GET /brain/alpha-beta?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC&depth=6
+GET /brain/drl-mcts?board=00*P00M*M*0*0c0**K00gk*R**P0PG**&eaten=ppprrmgPC
+GET /brain/ql-mcts?board=00*P00M*M*&eaten=ppp          # 3x4 small mode (board length 12)
 ```
+
+> Learning-based endpoints (`/brain/ql`, `/brain/ql-mcts`, `/brain/drl`, `/brain/drl-mcts`) load their trained weights from the Hugging Face Hub on first request (the model is cached in memory for subsequent calls). The corresponding repo is `ryanlinjui/darkchess-robot-brain-<ALGO>` for 8×4, or `ryanlinjui/darkchess-robot-brain-<ALGO>-small3x4` for 3×4.
 
 | 0        | 0        | *        | P        | 0        | 0        | M        | *        |
 |----------|----------|----------|----------|----------|----------|----------|----------|
